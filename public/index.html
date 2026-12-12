@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-khaki">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/image.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#99817c" />
+    <meta name="theme-color" content="#e6e2da" />
     <meta name="description" content="Sumanth Akshali — AI Engineer in Bengaluru building AI-assisted developer tools, LLM applications and full-stack web apps. Projects, skills and résumé." />
     <meta property="og:title" content="Sumanth Akshali — AI Engineer" />
     <meta property="og:description" content="AI Engineer building AI-assisted developer tools, LLM applications and full-stack web apps." />
@@ -28,7 +28,17 @@
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
+    <!-- Apply a saved dark-mode choice before the first paint, so the page
+         never flashes light first. Light is the default. -->
+    <script>
+      try {
+        if (localStorage.getItem('color-mode') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1d1c19');
+        }
+      } catch (e) {}
+    </script>
     <title>Sumanth Akshali — AI Engineer</title>
 </head>
 

@@ -1,0 +1,260 @@
+/* ═══════════════════════════════════════════════════════════════
+   Site style: monochrome paper + khaki accent   (html.theme-khaki)
+   Keeps the doodle background and layout. One accent colour from the
+   logo's "A"; Instrument Serif headings, DM Sans body text, and dates,
+   chips and small labels in a typewriter mono (IBM Plex Mono).
+   Light is the default; html.dark switches to the dark version
+   (see ThemeToggle.js and the early script in public/index.html).
+   ═══════════════════════════════════════════════════════════════ */
+
+html.theme-khaki {
+  --ink: #1f1d1a;
+  --ink-soft: #3a352d;
+  --paper: #fbfaf7;
+  --accent: #a29684;       /* logo khaki: fills, lines, rings */
+  --accent-dark: #4e4230;  /* readable khaki for text and badges */
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+
+/* ── Desktop bars: neutral paper instead of a colour per section ── */
+html.theme-khaki .bar { background-color: #e6e2da; box-shadow: inset 0.6rem 0 1rem rgba(0, 0, 0, 0.18); }
+html.theme-khaki .bar-label { color: var(--ink); }
+html.theme-khaki .bar.collapsed:hover { box-shadow: inset 4px 0 0 var(--accent), inset 0.6rem 0 1rem rgba(0, 0, 0, 0.18); }
+html.theme-khaki .bar.collapsed:focus-visible { outline-color: var(--accent-dark); }
+html.theme-khaki .home.expanded,
+html.theme-khaki .projects.expanded,
+html.theme-khaki .edu-skills.expanded,
+html.theme-khaki .about.expanded,
+html.theme-khaki .connect.expanded { background: #e6e2da; }
+
+/* Paper grain over the doodles (desktop panel and mobile content) */
+html.theme-khaki .details,
+html.theme-khaki .mobile-content {
+  background-image: var(--grain), url('../Resources/backgroundImage.webp');
+  background-color: #efece6;
+}
+
+/* ── Mobile rail: ink tabs, the open one in khaki ── */
+html.theme-khaki .rail-tab { background-color: var(--ink); }
+html.theme-khaki .rail-tab.active { background-color: var(--accent); border-left-color: var(--paper); }
+html.theme-khaki .mobile-content.home,
+html.theme-khaki .mobile-content.projects,
+html.theme-khaki .mobile-content.edu-skills,
+html.theme-khaki .mobile-content.about,
+html.theme-khaki .mobile-content.connect { background-color: #efece6; }
+
+/* ── Home ── */
+html.theme-khaki .typed-role { border-right-color: var(--accent); }
+html.theme-khaki .home-intro { color: var(--ink-soft); }
+html.theme-khaki .logo { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(162, 150, 132, 0.25), 0.5rem 0.1rem 2rem #5a5a5a; }
+html.theme-khaki .cta-button.primary { background: var(--ink); border-color: var(--ink); }
+html.theme-khaki .cta-button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+html.theme-khaki .cta-button.secondary { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+html.theme-khaki .cta-button.secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+/* ── Section headings: serif with a khaki rule ── */
+html.theme-khaki .section-title,
+html.theme-khaki .skill-category h2,
+html.theme-khaki .cert-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+html.theme-khaki .section-title { font-size: 2.2rem; margin: 6px 0 12px; }
+html.theme-khaki .section-title::after,
+html.theme-khaki .skill-category h2::after,
+html.theme-khaki .cert-heading::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ── Project cards: paper with a khaki edge ── */
+html.theme-khaki .project-item {
+  background: rgba(251, 250, 247, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html.theme-khaki .project-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+html.theme-khaki .project-meta { font-family: var(--mono); font-size: 0.75em; color: var(--accent-dark); letter-spacing: 0.02em; }
+html.theme-khaki .project-bullets { list-style: none; padding-left: 0; }
+html.theme-khaki .project-bullets li { position: relative; padding-left: 14px; }
+html.theme-khaki .project-bullets li::before {
+  content: ""; position: absolute; left: 0; top: 0.6em;
+  width: 6px; height: 6px; border-radius: 1px; background: var(--accent);
+}
+html.theme-khaki .tech-chip,
+html.theme-khaki .skill-chip {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--accent-dark);
+  background: #f3efe8;
+  border: 1px solid #c9c1b3;
+  border-radius: 4px;
+}
+html.theme-khaki .project-badge { font-family: var(--mono); background: var(--accent-dark); border-radius: 4px; text-transform: none; }
+html.theme-khaki .project-item .project-link {
+  background: none; color: var(--accent-dark); font-weight: 700;
+  padding: 0 0 1px; border-radius: 0; border-bottom: 2px solid var(--accent);
+}
+html.theme-khaki .project-item .project-link:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Earlier projects: list rows with dashed rules */
+html.theme-khaki .earlier-item { background: transparent; border-radius: 0; border-bottom: 1px dashed #a79e8e; padding: 10px 4px; margin: 0; }
+html.theme-khaki .earlier-tech { font-family: var(--mono); color: var(--accent-dark); }
+html.theme-khaki .earlier-link { background: none; color: var(--accent-dark); font-weight: 700; padding: 0 0 1px; border-radius: 0; border-bottom: 2px solid var(--accent); }
+html.theme-khaki .earlier-link:hover { background: none; color: var(--ink); border-color: var(--ink); }
+html.theme-khaki .more-projects-button { background: var(--ink); border-radius: 6px; }
+html.theme-khaki .more-projects-button:hover { background: var(--accent-dark); }
+
+/* ── Skills ── */
+html.theme-khaki .skill-badge { background: var(--accent-dark); }
+html.theme-khaki .theory-note { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); }
+html.theme-khaki .certifications li { border-bottom: 1px dashed #a79e8e; }
+
+/* ── About ── */
+html.theme-khaki .about-container { background-color: rgba(251, 250, 247, 0.9); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+html.theme-khaki .info .about-headline,
+html.theme-khaki .journey-years { font-family: var(--mono); color: var(--accent-dark); font-size: 0.8rem; }
+html.theme-khaki .journey-list { border-left-color: var(--accent); }
+html.theme-khaki .journey-item::before { background: var(--accent-dark); box-shadow: 0 0 0 3px #efe9df; }
+html.theme-khaki .journey h2 { display: flex; align-items: center; gap: 10px; }
+html.theme-khaki .journey h2::after { content: ""; flex: 1; height: 2px; background: var(--accent); }
+html.theme-khaki .flip-card { box-shadow: 0 0 0 5px var(--accent), 0 8px 22px rgba(0, 0, 0, 0.2); }
+html.theme-khaki .flip-card:focus-visible { outline-color: var(--accent-dark); }
+
+/* ── Connect ── */
+html.theme-khaki .connect-location { font-family: var(--mono); color: var(--accent-dark); font-size: 0.85rem; }
+html.theme-khaki .email-address { font-family: var(--mono); }
+html.theme-khaki .email-section .email-button { background: var(--ink); }
+html.theme-khaki .email-section .email-button:hover { background: var(--accent-dark); }
+html.theme-khaki .email-section .copy-button { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+html.theme-khaki .email-section .copy-button:hover { border-color: var(--accent); color: var(--accent-dark); }
+html.theme-khaki .resume-link { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+html.theme-khaki .social-icons a:hover { color: var(--accent-dark); }
+
+/* ── ← / → arrows ── */
+html.theme-khaki .section-nav-button { border: 2px solid var(--ink); background: var(--paper); }
+html.theme-khaki .section-nav-button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+html.theme-khaki .section-nav-button:focus-visible { outline-color: var(--accent-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-khaki .project-item { transition: none; }
+  html.theme-khaki .project-item:hover { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Dark mode   (html.theme-khaki.dark)
+   Charcoal paper, the doodles dimmed underneath, same khaki accent.
+   ═══════════════════════════════════════════════════════════════ */
+
+html.theme-khaki.dark {
+  --ink: #ece7de;
+  --ink-soft: #c9c2b6;
+  --paper: #24221e;
+  --accent-dark: #d3c5ab;   /* light khaki: text and lines on dark */
+  --on-accent: #171614;     /* text on khaki fills */
+  --line: #4a453c;
+}
+
+html.theme-khaki.dark body { background: #171614; }
+
+/* Bars and screens */
+html.theme-khaki.dark .bar,
+html.theme-khaki.dark .home.expanded,
+html.theme-khaki.dark .projects.expanded,
+html.theme-khaki.dark .edu-skills.expanded,
+html.theme-khaki.dark .about.expanded,
+html.theme-khaki.dark .connect.expanded { background: #1d1c19; }
+html.theme-khaki.dark .bar { border-right-color: #000; box-shadow: inset 0.6rem 0 1rem rgba(0, 0, 0, 0.5); }
+html.theme-khaki.dark .home.collapsed { background: #1d1c19 url('../Resources/home-background.png') no-repeat center center; }
+html.theme-khaki.dark .bar-label { color: var(--ink); }
+html.theme-khaki.dark .details,
+html.theme-khaki.dark .mobile-content,
+html.theme-khaki.dark .mobile-content.home,
+html.theme-khaki.dark .mobile-content.projects,
+html.theme-khaki.dark .mobile-content.edu-skills,
+html.theme-khaki.dark .mobile-content.about,
+html.theme-khaki.dark .mobile-content.connect {
+  background-color: #171614;
+  background-image: var(--grain), linear-gradient(rgba(23, 22, 20, 0.9), rgba(23, 22, 20, 0.9)), url('../Resources/backgroundImage.webp');
+}
+html.theme-khaki.dark .bar.expanded .details { box-shadow: inset 0 0 1.25rem 0.25rem #000; }
+html.theme-khaki.dark .rail-tab:not(.active) { background-color: #2a2823; }
+
+/* All text light by default; accents re-coloured below */
+html.theme-khaki.dark :is(.details, .mobile-content) { color: var(--ink); }
+html.theme-khaki.dark :is(.details, .mobile-content) * { color: inherit; }
+
+html.theme-khaki.dark :is(.project-meta, .earlier-tech, .journey-years, .connect-location, .theory-note),
+html.theme-khaki.dark .info .about-headline { color: var(--accent-dark); }
+html.theme-khaki.dark .home-intro { color: var(--ink-soft); }
+
+/* Cards, rows and panels */
+html.theme-khaki.dark .project-item { background: rgba(36, 34, 30, 0.95); border-color: rgba(255, 255, 255, 0.07); border-left-color: var(--accent); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+html.theme-khaki.dark .project-item:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); }
+html.theme-khaki.dark .about-container { background-color: rgba(36, 34, 30, 0.92); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+html.theme-khaki.dark .journey-item::before { box-shadow: 0 0 0 3px var(--paper); }
+html.theme-khaki.dark :is(.earlier-item, .certifications li) { border-bottom-color: var(--line); }
+
+/* Chips and badges */
+html.theme-khaki.dark :is(.tech-chip, .skill-chip) { color: var(--accent-dark); background: #2d2a25; border-color: var(--line); }
+html.theme-khaki.dark :is(.project-badge, .skill-badge) { background: var(--accent); color: var(--on-accent); }
+html.theme-khaki.dark .skill-logo { background: #ece7de; padding: 5px; border-radius: 10px; box-sizing: border-box; }
+
+/* Links */
+html.theme-khaki.dark :is(.project-item .project-link, .earlier-link) { color: var(--accent-dark); border-bottom-color: var(--accent); }
+html.theme-khaki.dark :is(.project-item .project-link, .earlier-link):hover { color: var(--ink); border-color: var(--ink); }
+html.theme-khaki.dark .resume-link { color: var(--ink); }
+html.theme-khaki.dark .social-icons a:hover { color: var(--accent); }
+
+/* Buttons: khaki fills with dark text; outlines in light ink */
+html.theme-khaki.dark :is(.cta-button.primary, .more-projects-button, .email-section .email-button) {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+html.theme-khaki.dark :is(.cta-button.primary, .more-projects-button, .email-section .email-button):hover {
+  background: var(--ink); border-color: var(--ink); color: var(--on-accent);
+}
+html.theme-khaki.dark :is(.cta-button.secondary, .email-section .copy-button) { background: transparent; color: var(--ink); border-color: var(--ink); }
+html.theme-khaki.dark :is(.cta-button.secondary, .email-section .copy-button):hover { border-color: var(--accent); color: var(--accent); }
+html.theme-khaki.dark .section-nav-button { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+html.theme-khaki.dark .section-nav-button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ═══════════════════════════════════════════════════════════════
+   Heading font: Instrument Serif
+   Replaces Bebas Neue everywhere the base CSS uses it: page default,
+   bar and rail labels, name, typing line, headings and buttons.
+   ═══════════════════════════════════════════════════════════════ */
+
+html.theme-khaki {
+  --display: 'Instrument Serif', Georgia, serif;
+  --display-weight: 400;
+  --display-spacing: 0;
+  --display-scale: 0.95;
+}
+
+/* Page default (text that used to inherit Bebas) */
+html.theme-khaki :is(body, .bar) { font-family: var(--display); }
+
+/* Everywhere Bebas is set directly */
+html.theme-khaki :is(
+  .bar-label, .rail-tab-label, .name, .typed-role, .info h1, .education h2, .journey h2,
+  .email-section .email-button, .section-title, .skill-category h2, .cert-heading,
+  .cta-button, .more-projects-button, .details h1, .mobile-content h1
+) {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-spacing);
+}
+
+/* Bebas was narrow and all-caps; the serif is wider, so headings are
+   scaled down slightly to take up about the same room. */
+html.theme-khaki .name { font-size: calc(3em * var(--display-scale)); }
+html.theme-khaki :is(.section-title, .skill-category h2, .cert-heading) { font-size: calc(2.2rem * var(--display-scale)); }
+html.theme-khaki .bar-label { font-size: 0.85em; }
+html.theme-khaki .rail-tab-label { font-size: 0.72rem; }
