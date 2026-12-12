@@ -27,7 +27,6 @@ const experience = [
       "Led a dark-theme overhaul of the React/TypeScript admin UI, worked on Jira integration, and wrote server architecture, SVN integration and ticketing MCP design documents.",
     ],
     technologies: "Python | React | TypeScript | Docker | Trivy | Claude Code | Jira",
-    badge: "Confidential",
   },
   {
     title: "TechSparsha",
@@ -38,7 +37,6 @@ const experience = [
       "Bright City (streetlight and pole management): built React portal modules, QC services for survey validation, and backend APIs and database workflows across the installation lifecycle.",
     ],
     technologies: "AngularJS | PHP | React | JavaScript | SQL",
-    badge: "Confidential",
   },
 ];
 
