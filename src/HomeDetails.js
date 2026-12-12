@@ -13,6 +13,7 @@ const name = "Sumanth Akshali";
 const RESUME_URL = `${process.env.PUBLIC_URL}/Sumanth_Akshali_Resume.pdf`;
 
 const reducedMotion = () =>
+  typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const HomeDetails = ({ onNavigate }) => {

@@ -25,8 +25,12 @@ const sectionFromHash = () => {
     return sections.find(s => s.hash === hash)?.id || 'home';
 };
 
-const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// matchMedia is missing in some environments (e.g. the jsdom test runner),
+// so fall back to "no match" there.
+const mediaMatches = (query) =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+const isDesktop = () => mediaMatches('(min-width: 1024px)');
+const prefersReducedMotion = () => mediaMatches('(prefers-reduced-motion: reduce)');
 
 // Desktop accordion bar. Only a collapsed bar is a button; an open bar is a
 // labelled region, so its content is not read out as button text and clicks
