@@ -1,75 +1,74 @@
 import React, { useState, useEffect } from 'react';
 import './HomeDetails.css';
-import logo from './Resources/logo.png'; 
+import logo from './Resources/logo.png';
 
+// Aligned with the Dec 2026 resume headline.
 const roles = [
-  "Software Developer",
-  "Web Application Developer",
-  "AngularJS & PHP Developer",
-  "Logo Designer",
-  "Problem Solver",
+  "AI Engineer",
+  "Full-Stack Developer",
+  "Agent Orchestration",
 ];
 
 const name = "Sumanth Akshali";
+const RESUME_URL = `${process.env.PUBLIC_URL}/Sumanth_Akshali_Resume.pdf`;
 
-const HomeDetails = () => {
-    const [currentRole, setCurrentRole] = useState("");
+const reducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const HomeDetails = ({ onNavigate }) => {
     const [roleIndex, setRoleIndex] = useState(0);
-    const [charIndex, setCharIndex] = useState(0);
+    const [charIndex, setCharIndex] = useState(() => (reducedMotion() ? roles[0].length : 0));
     const [isDeleting, setIsDeleting] = useState(false);
-    const [nameIndex, setNameIndex] = useState(0);
-    const [currentName, setCurrentName] = useState("");
+    const [animate] = useState(() => !reducedMotion());
 
     useEffect(() => {
+        if (!animate) return undefined;
+
+        const role = roles[roleIndex];
         const handleType = () => {
             if (isDeleting) {
                 if (charIndex > 0) {
-                    setCharIndex(prevCharIndex => prevCharIndex - 1);
+                    setCharIndex(c => c - 1);
                 } else {
                     setIsDeleting(false);
-                    setRoleIndex((prevRoleIndex) => (prevRoleIndex + 1) % roles.length);
+                    setRoleIndex(i => (i + 1) % roles.length);
                 }
+            } else if (charIndex < role.length) {
+                setCharIndex(c => c + 1);
             } else {
-                if (charIndex < roles[roleIndex].length) {
-                    setCharIndex(prevCharIndex => prevCharIndex + 1);
-                } else {
-                    setIsDeleting(true);
-                }
+                setIsDeleting(true);
             }
         };
 
-        const typingSpeed = isDeleting ? 50 : 150;
-        const timer = setTimeout(handleType, typingSpeed);
-
+        // Pause on the finished word so it can be read.
+        const fullyTyped = !isDeleting && charIndex === role.length;
+        const delay = fullyTyped ? 1800 : isDeleting ? 50 : 110;
+        const timer = setTimeout(handleType, delay);
         return () => clearTimeout(timer);
-    }, [charIndex, isDeleting, roleIndex]);
+    }, [animate, charIndex, isDeleting, roleIndex]);
 
-    useEffect(() => {
-        setCurrentRole(roles[roleIndex].substring(0, charIndex));
-    }, [charIndex, roleIndex]);
-
-    useEffect(() => {
-        if (nameIndex < name.length) {
-            const timer = setTimeout(() => {
-                setCurrentName(name.substring(0, nameIndex + 1));
-                setNameIndex(prevNameIndex => prevNameIndex + 1);
-            }, 150);
-
-            return () => clearTimeout(timer);
-        }
-    }, [nameIndex]);
+    const currentRole = roles[roleIndex].substring(0, charIndex);
 
     return (
         <div className="home-details">
-            <img src={logo} alt='Logo' className='logo' />
-            <h1 className="name">
-                <span className="typed-name">{currentName}</span>
-                {/* <span className="cursor">|</span> */}
-            </h1>
+            <img src={logo} alt="Sumanth Akshali logo" className="logo" />
+            <h1 className="name">{name}</h1>
             <h2 className="subheading">
-                    <span className="typed-role">{currentRole}</span>
-                {/* <span className="cursor">|</span> */}
+                {/* Screen readers get the full list once instead of every typed letter. */}
+                <span className="visually-hidden">{roles.join(', ')}</span>
+                <span className={`typed-role${animate ? '' : ' static'}`} aria-hidden="true">{currentRole}</span>
             </h2>
+
+            <div className="home-cta">
+                {onNavigate && (
+                    <button type="button" className="cta-button primary" onClick={() => onNavigate('projects')}>
+                        View my work
+                    </button>
+                )}
+                <a className="cta-button secondary" href={RESUME_URL} download>
+                    Download résumé
+                </a>
+            </div>
         </div>
     );
 };

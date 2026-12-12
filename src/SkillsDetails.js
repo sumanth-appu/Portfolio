@@ -1,5 +1,6 @@
 import React from "react";
 import "./SkillsDetails.css";
+import NextSection from "./NextSection";
 
 const skills = [
   {
@@ -49,7 +50,7 @@ const certifications = [
   "Git and GitHub – Coursera",
 ];
 
-const SkillsDetails = () => {
+const SkillsDetails = ({ onNavigate }) => {
   const explorationSkills = skills.find(
     (skill) => skill.category === "Exploration"
   );
@@ -105,6 +106,7 @@ const SkillsDetails = () => {
           <p key={index}>{cert}</p>
         ))}
       </div>
+      <NextSection to="about" label="About" onNavigate={onNavigate} />
     </div>
   );
 };

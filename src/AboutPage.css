@@ -51,22 +51,36 @@
   
   
   
+  /* Body copy in DM Sans, left-aligned, comfortable line length.
+     Headings keep Bebas Neue for the brand look. */
+  .info h1, .education h2 {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
   .info p {
-    margin: 5px 0;
-    font-size: 1.5rem;
-    font-family: "Bebas Neue";
-    font-weight: 300;
-    text-align: justify;
+    margin: 8px 0;
+    font-size: 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    text-align: left;
+    max-width: 65ch;
   }
   
 .education {
     margin-top: 20px;
-    text-align: justify;
+    text-align: left;
   }
   
   .education h2 {
     margin-bottom: 10px;
     font-size: 20px;
+  }
+
+  .education p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
   }
   
   .education ul {

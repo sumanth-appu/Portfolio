@@ -1,8 +1,9 @@
 import React from 'react';
 import './AboutPage.css'; // Make sure to create this CSS file
-import profile from './Resources/Appu.png';
+import profile from './Resources/Appu.webp';
+import NextSection from './NextSection';
 
-const AboutPage = () => {
+const AboutPage = ({ onNavigate }) => {
   return (
     <>
       <div className="about-container">
@@ -10,7 +11,7 @@ const AboutPage = () => {
           <img src={profile} alt="Sumanth Akshali" />
         </div>
 
-        <div className="info bebas-neue-regular">
+        <div className="info">
           <h1>Sumanth Akshali</h1>
 
           <p>
@@ -34,6 +35,7 @@ const AboutPage = () => {
             </p>
           </div>
 
+          <NextSection to="connect" label="Connect" onNavigate={onNavigate} />
         </div>
       </div>
     </>

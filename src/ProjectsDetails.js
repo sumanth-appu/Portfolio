@@ -1,5 +1,6 @@
 import React from "react";
 import "./ProjectsDetails.css";
+import NextSection from "./NextSection";
 
 /* =========================
    WORK / PROFESSIONAL PROJECTS
@@ -61,44 +62,53 @@ const personalProjects = [
   },
 ];
 
-const ProjectsDetails = () => {
+// "React Native | TypeScript" -> ["React Native", "TypeScript"]
+const techList = (technologies) =>
+  technologies.split("|").map((t) => t.trim()).filter(Boolean);
+
+const ProjectCard = ({ project, confidential }) => (
+  <article className="project-item">
+    <div className="project-header">
+      <h3>{project.title}</h3>
+      {confidential && <span className="project-badge">Confidential</span>}
+    </div>
+    {project.type && <p className="project-type">{project.type}</p>}
+    <p className="project-description">{project.description}</p>
+    <ul className="tech-chips" aria-label="Technologies">
+      {techList(project.technologies).map((tech) => (
+        <li key={tech} className="tech-chip">{tech}</li>
+      ))}
+    </ul>
+    {project.github && (
+      <a
+        className="project-link"
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View code for ${project.title} on GitHub (opens in a new tab)`}
+      >
+        View code <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </article>
+);
+
+const ProjectsDetails = ({ onNavigate }) => {
   return (
     <div className="projects-details">
       {/* WORK PROJECTS */}
       <h2 className="section-title">Professional Experience</h2>
       <div className="projects-list">
-        {workProjects.map((project, index) => (
-          <div key={index} className="project-item">
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <p>
-              <strong>Technologies:</strong> {project.technologies}
-            </p>
-            {!project.github && (
-              <p className="private-note">Internal / Confidential Project</p>
-            )}
-          </div>
+        {workProjects.map((project) => (
+          <ProjectCard key={project.title} project={project} confidential={!project.github} />
         ))}
       </div>
 
       {/* PERSONAL PROJECTS */}
       <h2 className="section-title">Personal Projects</h2>
       <div className="projects-list">
-        {personalProjects.map((project, index) => (
-          <div key={index} className="project-item">
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <p>
-              <strong>Technologies:</strong> {project.technologies}
-            </p>
-            {project.github && (
-              <p>
-                <a href={project.github} target="_blank" rel="noopener noreferrer">
-                  GitHub →
-                </a>
-              </p>
-            )}
-          </div>
+        {personalProjects.map((project) => (
+          <ProjectCard key={project.title} project={project} />
         ))}
 
         <div className="more-projects">
@@ -108,10 +118,12 @@ const ProjectsDetails = () => {
             rel="noopener noreferrer"
             className="more-projects-button"
           >
-            View More on GitHub
+            View more on GitHub
           </a>
         </div>
       </div>
+
+      <NextSection to="edu-skills" label="Skills" onNavigate={onNavigate} />
     </div>
   );
 };

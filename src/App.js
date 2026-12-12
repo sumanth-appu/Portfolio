@@ -8,41 +8,67 @@ import ProjectsDetails from './ProjectsDetails';
 import EduSkillsDetails from './SkillsDetails';
 import ConnectDetails from './ConnectDetails';
 
-const SECTION_IDS = ['home', 'projects', 'edu-skills', 'about', 'connect'];
+const sections = [
+    { id: 'home',       label: 'HOME',     name: 'Home',     hash: 'home',     component: HomeDetails },
+    { id: 'projects',   label: 'PROJECTS', name: 'Projects', hash: 'projects', component: ProjectsDetails },
+    { id: 'edu-skills', label: 'SKILLS',   name: 'Skills',   hash: 'skills',   component: EduSkillsDetails },
+    { id: 'about',      label: 'ABOUT',    name: 'About',    hash: 'about',    component: AboutDetails },
+    { id: 'connect',    label: 'CONNECT',  name: 'Connect',  hash: 'connect',  component: ConnectDetails },
+];
 
-const MenuBar = ({ id, label, isActive, onClick, onKeyDown, detailsComponent: DetailsComponent }) => {
+const SECTION_IDS = sections.map(s => s.id);
+const sectionById = (id) => sections.find(s => s.id === id);
+
+// '#skills' -> 'edu-skills'; unknown or empty hash -> 'home'
+const sectionFromHash = () => {
+    const hash = window.location.hash.replace('#', '');
+    return sections.find(s => s.hash === hash)?.id || 'home';
+};
+
+const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Desktop accordion bar. Only a collapsed bar is a button; an open bar is a
+// labelled region, so its content is not read out as button text and clicks
+// inside it never re-trigger the bar.
+const MenuBar = ({ section, isActive, onOpen, onNavigate }) => {
+    const { id, label, name, component: DetailsComponent } = section;
+
+    if (isActive) {
+        return (
+            <div className={`bar ${id} expanded`} data-label={id === 'home' ? '' : label}>
+                <div className="details" role="region" aria-label={name}>
+                    <DetailsComponent onNavigate={onNavigate} />
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div
-            className={`bar ${id} ${isActive ? 'expanded' : 'collapsed'}`}
+            className={`bar ${id} collapsed`}
             role="button"
             tabIndex={0}
-            aria-expanded={isActive}
-            onClick={() => onClick(id)}
-            onKeyDown={(e) => onKeyDown(e, id)}
-            data-label={label}
+            aria-label={`Open ${name}`}
+            onClick={() => onOpen(id)}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpen(id);
+                }
+            }}
         >
-            <span className="bar-label">{label}</span>
-            {isActive && (
-                <div className="details">
-                    <DetailsComponent />
-                </div>
-            )}
+            <span className="bar-label">{id === 'home' ? '' : label}</span>
         </div>
     );
 };
 
-const sections = [
-    { id: 'home',       label: 'HOME',     component: HomeDetails },
-    { id: 'projects',   label: 'PROJECTS', component: ProjectsDetails },
-    { id: 'edu-skills', label: 'SKILLS',   component: EduSkillsDetails },
-    { id: 'about',      label: 'ABOUT',    component: AboutDetails },
-    { id: 'connect',    label: 'CONNECT',  component: ConnectDetails },
-];
-
 const App = () => {
-    const [activeBar, setActiveBar] = useState('home');       // content rendered
-    const [activeTab, setActiveTab] = useState('home');        // rail tab highlight (updates immediately)
-    const [animPhase, setAnimPhase] = useState('idle');        // 'idle' | 'exit' | 'enter'
+    const initialSection = sectionFromHash();
+    const [activeBar, setActiveBar] = useState(initialSection);   // content rendered
+    const [activeTab, setActiveTab] = useState(initialSection);   // rail tab highlight (updates immediately)
+    const [animPhase, setAnimPhase] = useState('idle');           // 'idle' | 'exit' | 'enter'
+    const [hasMore, setHasMore] = useState(false);                // mobile: more content below the fold
     const pendingSection = useRef(null);
     const isAnimatingRef = useRef(false);
     const triggerType = useRef('tap'); // 'tap' | 'swipe'
@@ -51,9 +77,24 @@ const App = () => {
     const touchStartTime = useRef(null);
     const swipeCooldown = useRef(false);
     const contentRef = useRef(null);
+    const tabRefs = useRef({});
 
-    const navigateTo = useCallback((id, type = 'tap') => {
+    // Switch section. pushHistory=false is used when reacting to Back/Forward.
+    const navigateTo = useCallback((id, type = 'tap', pushHistory = true) => {
         if (id === activeTab || isAnimatingRef.current) return;
+
+        if (pushHistory) {
+            window.history.pushState(null, '', `#${sectionById(id).hash}`);
+        }
+
+        // Desktop has no section animation, and reduced-motion users get none:
+        // switch directly so navigation never waits on an animationend event.
+        if (isDesktop() || prefersReducedMotion()) {
+            setActiveTab(id);
+            setActiveBar(id);
+            return;
+        }
+
         isAnimatingRef.current = true;
         pendingSection.current = id;
         triggerType.current = type;
@@ -71,14 +112,55 @@ const App = () => {
         }
     }, [animPhase]);
 
-    const handleClick = (id) => {
-        navigateTo(id);
-    };
+    // Browser Back/Forward walk through sections instead of leaving the site.
+    useEffect(() => {
+        const onPopState = () => {
+            const id = sectionFromHash();
+            isAnimatingRef.current = false;
+            setAnimPhase('idle');
+            setActiveTab(id);
+            setActiveBar(id);
+        };
+        window.addEventListener('popstate', onPopState);
+        return () => window.removeEventListener('popstate', onPopState);
+    }, []);
 
-    const handleKeyDown = (e, id) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+    // Mobile: every section starts at the top, and the bottom fade shows only
+    // when there is more to scroll.
+    const updateHasMore = useCallback(() => {
+        const el = contentRef.current;
+        if (!el) return;
+        setHasMore(el.scrollHeight - el.scrollTop - el.clientHeight > 8);
+    }, []);
+
+    useEffect(() => {
+        const el = contentRef.current;
+        if (el) el.scrollTop = 0;
+        updateHasMore();
+    }, [activeBar, updateHasMore]);
+
+    useEffect(() => {
+        window.addEventListener('resize', updateHasMore);
+        return () => window.removeEventListener('resize', updateHasMore);
+    }, [updateHasMore]);
+
+    // Rail keyboard support (ARIA tabs pattern): arrows, Home/End, Enter/Space.
+    const handleRailKeyDown = (e, id) => {
+        const idx = SECTION_IDS.indexOf(id);
+        let target = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = SECTION_IDS[(idx + 1) % SECTION_IDS.length];
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = SECTION_IDS[(idx - 1 + SECTION_IDS.length) % SECTION_IDS.length];
+        else if (e.key === 'Home') target = SECTION_IDS[0];
+        else if (e.key === 'End') target = SECTION_IDS[SECTION_IDS.length - 1];
+        else if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             navigateTo(id);
+            return;
+        }
+        if (target) {
+            e.preventDefault();
+            navigateTo(target);
+            tabRefs.current[target]?.focus();
         }
     };
 
@@ -135,59 +217,57 @@ const App = () => {
       animPhase === 'enter' ? (isTap ? 'anim-enter'       : 'anim-enter-smooth') :
       '';
 
-    const ActiveComponent = sections.find(s => s.id === activeBar)?.component;
-
-    // Desktop accordion handlers — use direct state since desktop has no animation
-    const handleDesktopClick = (id) => {
-        setActiveBar(id);
-        setActiveTab(id);
-    };
-
-    const handleDesktopKeyDown = (e, id) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleDesktopClick(id);
-        }
-    };
+    const ActiveComponent = sectionById(activeBar)?.component;
 
     return (
         <>
             {/* Desktop accordion — hidden at < 1024px via CSS */}
             <div className="container">
-                <MenuBar id="home" label="" isActive={activeBar === 'home'} onClick={handleDesktopClick} onKeyDown={handleDesktopKeyDown} detailsComponent={HomeDetails} />
-                <MenuBar id="projects" label="PROJECTS" isActive={activeBar === 'projects'} onClick={handleDesktopClick} onKeyDown={handleDesktopKeyDown} detailsComponent={ProjectsDetails} />
-                <MenuBar id="edu-skills" label="SKILLS" isActive={activeBar === 'edu-skills'} onClick={handleDesktopClick} onKeyDown={handleDesktopKeyDown} detailsComponent={EduSkillsDetails} />
-                <MenuBar id="about" label="ABOUT" isActive={activeBar === 'about'} onClick={handleDesktopClick} onKeyDown={handleDesktopKeyDown} detailsComponent={AboutDetails} />
-                <MenuBar id="connect" label="CONNECT" isActive={activeBar === 'connect'} onClick={handleDesktopClick} onKeyDown={handleDesktopKeyDown} detailsComponent={ConnectDetails} />
+                {sections.map(section => (
+                    <MenuBar
+                        key={section.id}
+                        section={section}
+                        isActive={activeBar === section.id}
+                        onOpen={navigateTo}
+                        onNavigate={navigateTo}
+                    />
+                ))}
             </div>
 
             {/* Mobile side rail — hidden at >= 1024px via CSS */}
             <div className="mobile-container">
-                <div
-                    className={`mobile-content ${activeBar} ${animClass}`}
-                    ref={contentRef}
-                    role="tabpanel"
-                    id="section-panel"
-                    aria-labelledby={`tab-${activeTab}`}
-                    onAnimationEnd={handleAnimEnd}
-                >
-                    {ActiveComponent && <ActiveComponent />}
+                <div className={`mobile-content-wrap${hasMore ? ' has-more' : ''}`}>
+                    <div
+                        className={`mobile-content ${activeBar} ${animClass}`}
+                        ref={contentRef}
+                        role="tabpanel"
+                        id="section-panel"
+                        aria-labelledby={`tab-${activeTab}`}
+                        onAnimationEnd={handleAnimEnd}
+                        onScroll={updateHasMore}
+                    >
+                        {ActiveComponent && <ActiveComponent onNavigate={navigateTo} />}
+                    </div>
+                    <div className="scroll-fade" aria-hidden="true" />
                 </div>
                 <nav
                     className="mobile-rail"
                     role="tablist"
                     aria-label="Portfolio sections"
+                    aria-orientation="vertical"
                 >
                     {sections.map(({ id, label }) => (
                         <div
                             key={id}
                             id={`tab-${id}`}
+                            ref={el => { tabRefs.current[id] = el; }}
                             className={`rail-tab ${id}${activeTab === id ? ' active' : ''}`}
                             role="tab"
                             aria-selected={activeTab === id}
-                            tabIndex={0}
-                            onClick={() => handleClick(id)}
-                            onKeyDown={(e) => handleKeyDown(e, id)}
+                            aria-controls="section-panel"
+                            tabIndex={activeTab === id ? 0 : -1}
+                            onClick={() => navigateTo(id)}
+                            onKeyDown={(e) => handleRailKeyDown(e, id)}
                         >
                             <span className="rail-tab-label">{label}</span>
                         </div>
