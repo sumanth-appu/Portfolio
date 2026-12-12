@@ -18,19 +18,76 @@
     font-weight: 400;
 }
 
+.connect-location {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    margin: -8px 0 20px;
+}
+
+.email-address {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #1f1d1a;
+    margin-bottom: 10px;
+    user-select: all;
+    word-break: break-all;
+}
+
+.email-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
 .email-section .email-button {
     display: inline-block;
     padding: 10px 20px;
     font-size: 1.2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
     color: #fff;
     background-color: #464646;
+    border: none;
     border-radius: 5px;
     text-decoration: none;
+    cursor: pointer;
     transition: background-color 0.3s;
 }
 
 .email-section .email-button:hover {
     background-color: #373738;
+}
+
+.email-section .copy-button {
+    background-color: rgba(255, 255, 255, 0.6);
+    color: #2a2720;
+    box-shadow: inset 0 0 0 2px #464646;
+}
+
+.email-section .copy-button:hover {
+    background-color: #fff;
+}
+
+.email-section .email-button:focus-visible,
+.resume-link:focus-visible,
+.social-icons a:focus-visible {
+    outline: 3px solid #2a2720;
+    outline-offset: 3px;
+}
+
+.resume-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1f1d1a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .social-media-section {
