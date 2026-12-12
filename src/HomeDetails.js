@@ -58,6 +58,9 @@ const HomeDetails = ({ onNavigate }) => {
                 <span className="visually-hidden">{roles.join(', ')}</span>
                 <span className={`typed-role${animate ? '' : ' static'}`} aria-hidden="true">{currentRole}</span>
             </h2>
+            <p className="home-intro">
+                I build AI-assisted developer tools, LLM apps and full-stack products.
+            </p>
 
             <div className="home-cta">
                 {onNavigate && (

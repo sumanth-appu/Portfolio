@@ -47,6 +47,15 @@
   border-right: none;
 }
 
+.home-intro {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #1f1d1a;
+  max-width: 36ch;
+  margin: 4px 0 0;
+}
+
 /* ── Calls to action ── */
 .home-cta {
   display: flex;
@@ -118,6 +127,7 @@
   .subheading { font-size: 1.0rem; height: auto; min-height: 1.5em; margin-top: 6px; }
   .home-details { width: 100%; }
   .cta-button   { font-size: 1rem; padding: 9px 18px; }
+  .home-intro   { font-size: 0.92rem; padding: 0 8px; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

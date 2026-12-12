@@ -81,7 +81,8 @@ body {
 .bar.expanded .details {
   display: flex;
   opacity: 1;
-  box-shadow: inset 1rem 1rem 1rem #8e8d8d;
+  /* Even inner shadow on all four sides (was offset to the top-left only). */
+  box-shadow: inset 0 0 1.25rem 0.25rem #8e8d8d;
 }
 
 .bar::before {
@@ -138,8 +139,15 @@ body {
   align-items: center;
 }
 
+/* About is centred while it fits, and starts at the top once it is taller than
+   the screen (align-items: center would cut off the top of overflowing content). */
 .mobile-content.about {
-  align-items: center;
+  align-items: flex-start;
+}
+
+.mobile-content.about > * {
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
 /* ═══════════════ MOBILE / TABLET LAYOUT ═══════════════ */

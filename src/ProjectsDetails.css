@@ -53,14 +53,89 @@
     padding: 3px 9px;
 }
 
-.project-type {
-    font-style: italic;
+.project-meta {
+    font-size: 0.85em;
+    font-weight: 500;
     color: #2f2c28;
 }
 
-.project-description {
-    line-height: 1.55;
+.project-summary {
+    font-weight: 500;
+    line-height: 1.5;
     max-width: 75ch;
+}
+
+.project-bullets {
+    margin: 6px 0 0;
+    padding-left: 1.2em;
+    max-width: 80ch;
+}
+
+.project-bullets li {
+    font-size: 0.9em;
+    line-height: 1.55;
+    margin-bottom: 4px;
+}
+
+/* ── Earlier projects: compact one-line rows ── */
+.earlier-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+}
+
+.earlier-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background-color: #77747466;
+    border-radius: 8px;
+}
+
+.earlier-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.earlier-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.earlier-summary {
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.earlier-tech {
+    font-size: 0.72rem;
+    color: #2f2c28;
+}
+
+.earlier-link {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
+    background-color: #2a2720;
+    border-radius: 6px;
+    padding: 5px 12px;
+    text-decoration: none;
+}
+
+.earlier-link:hover {
+    background-color: #464646;
+}
+
+.earlier-link:focus-visible {
+    outline: 3px solid #2a2720;
+    outline-offset: 3px;
 }
 
 .tech-chips {
@@ -145,9 +220,8 @@
   background-color: rgb(49, 41, 41);
   color: white;
   border: none;
-  padding: 10px 20px;
-  margin-bottom: 1rem;
-  font-size:12px;
+  padding: 12px 20px;
+  font-size: 12px;
   cursor: pointer;
   border-radius: 5px;
 }

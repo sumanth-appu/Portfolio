@@ -8,10 +8,12 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Optional shadow for better visibility */
     opacity: 0;
     transform: translateY(-20px);
-    animation: fadeIn 1s ease-in-out forwards;
+    animation: aboutFadeIn 1s ease-in-out forwards;
   }
   
-  @keyframes fadeIn {
+  /* Own name: other stylesheets define a global "fadeIn" without the slide,
+     which left this card stuck 20px too high. */
+  @keyframes aboutFadeIn {
     to {
       opacity: 1;
       transform: translateY(0);
@@ -93,15 +95,168 @@
     font-size: 16px;
   }
 
+/* ── Headline and journey timeline ── */
+.info h1 { margin-bottom: 0; }
+
+.info .about-headline {
+  margin: 0 0 12px;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #2f2c28;
+}
+
+.journey {
+  margin-top: 20px;
+  max-width: 65ch;
+}
+
+.journey h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.journey-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid #2a2720;
+}
+
+.journey-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 14px 16px;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+}
+
+/* Dot on the timeline line */
+.journey-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #2a2720;
+}
+
+.journey-years {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #2f2c28;
+}
+
+.journey-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.journey-role {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.journey-place {
+  font-weight: 400;
+}
+
+.journey-note {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ── Photo ↔ logo flip card ──
+   The button sets the circle's size; the inner span rotates on the
+   vertical (Y) axis; each face hides its back so only one shows. */
+.flip-card {
+  --flip-size: 20rem;
+  width: var(--flip-size);
+  height: var(--flip-size);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: #fff;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* The photo rule above (.profile-pic img) sets a fixed size; faces fill the card. */
+.profile-pic .flip-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: none;
+  display: block;
+}
+
+/* Hover only on devices that really hover, so a tap can't leave it stuck. */
+@media (hover: hover) {
+  .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+}
+.flip-card:focus-visible .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card:focus-visible {
+  outline: 3px solid #2a2720;
+  outline-offset: 6px;
+}
+
+/* Reduced motion: cross-fade instead of rotating. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner,
+  .flip-card:hover .flip-card-inner,
+  .flip-card:focus-visible .flip-card-inner,
+  .flip-card.flipped .flip-card-inner { transform: none; transition: none; }
+  .flip-back { transform: none; opacity: 0; transition: opacity 0.3s ease; }
+  .flip-card:hover .flip-back,
+  .flip-card:focus-visible .flip-back,
+  .flip-card.flipped .flip-back { opacity: 1; }
+}
+
 /* ── Mobile / Tablet responsive overrides ── */
 @media (max-width: 1023px) {
   .about-container {
     flex-direction: column;
     align-items: center;
-    padding: 0 12px;
+    padding: 16px 12px;
   }
   .profile-pic    { flex: none; width: 100%; margin-bottom: 16px; }
   .profile-pic img { width: 120px; height: 120px; }
+  .flip-card       { --flip-size: 120px; }
   .info           { margin-left: 0; width: 100%; }
   .info p         { font-size: 1.0rem; font-family: 'DM Sans', sans-serif; line-height: 1.5; }
   .about-container h1 { font-size: 1.5rem; text-align: center; }
@@ -109,13 +264,37 @@
   .education p    { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; line-height: 1.6; }
   .education h2   { font-size: 1.0rem; }
   .education li   { font-size: 14px; }
+  .about-container h1 + .about-headline { text-align: center; font-size: 0.9rem; }
+  .journey h2     { font-size: 1.0rem; }
+  .journey-role   { font-size: 0.92rem; }
+  .journey-note   { font-size: 0.85rem; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .about-container { padding: 20px; }
   .profile-pic img { width: 160px; height: 160px; }
+  .flip-card       { --flip-size: 160px; }
   .info p { font-size: 1.2rem; }
   .about-container h1 { font-size: 1.8rem; }
   .education h2 { font-size: 1.2rem; }
   .education li { font-size: 15px; }
+}
+/* ── Desktop: two balanced columns ──
+   Photo column is centred against the text column; everything in the
+   text column shares one left edge (name, headline, body, timeline, Next). */
+@media (min-width: 1024px) {
+  .about-container {
+    align-items: center;
+    flex-wrap: wrap;          /* the ← / → row wraps onto its own full-width line */
+    column-gap: 48px;
+    row-gap: 0;
+    padding: 32px 48px 24px;
+    text-align: left;
+  }
+  .about-container > .section-nav { flex-basis: 100%; margin: 8px 0 0; }
+  .profile-pic      { flex: 0 0 auto; }
+  .flip-card        { --flip-size: 17rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+  .info             { flex: 1 1 0%; margin-left: 0; min-width: 0; }  /* takes only the space beside the photo, never wraps under it */
+  .info h1          { text-align: left; margin-top: 0; }
+  .journey h2       { text-align: left; }
 }

@@ -1,112 +1,109 @@
 import React from "react";
 import "./SkillsDetails.css";
-import NextSection from "./NextSection";
+import SectionNav from "./SectionNav";
 
-const skills = [
+/*
+  Grouped like the Dec 2026 résumé. Groups with logo files keep the logo grid;
+  an item without a logo file gets a lettered badge. The other groups are
+  shown as label chips.
+*/
+
+const logoGroups = [
   {
-    category: "Core Skills",
+    category: "Languages",
     items: [
-      { name: "AngularJS", logo: "logos/angularjs.png" },
-      { name: "PHP", logo: "logos/PHP.png" },
+      { name: "Python", logo: "logos/python.png" },
+      { name: "TypeScript", badge: "TS" },
       { name: "JavaScript", logo: "logos/Js.png" },
-      { name: "HTML5", logo: "logos/html5.png" },
-      { name: "CSS3", logo: "logos/CSS3.png" },
+      { name: "PHP", logo: "logos/PHP.png" },
       { name: "SQL", logo: "logos/MySql.png" },
     ],
   },
   {
-    category: "Working Knowledge",
+    category: "Frontend",
     items: [
-      { name: "Python", logo: "logos/python.png" },
-      { name: "ReactJS", logo: "logos/React.png" },
-      { name: "SASS / SCSS", logo: "logos/SASS.png" },
-      { name: "Bootstrap", logo: "logos/Bootstrap.png" },
-      { name: "C / C++", logo: "logos/C++.png" },
+      { name: "React 19", logo: "logos/React.png" },
+      { name: "AngularJS", logo: "logos/angularjs.png" },
+      { name: "Tailwind CSS", badge: "TW" },
+      { name: "HTML5", logo: "logos/html5.png" },
+      { name: "CSS3 / SASS", logo: "logos/SASS.png" },
+    ],
+  },
+];
+
+const chipGroups = [
+  {
+    category: "AI & LLM",
+    items: [
+      "RAG",
+      "Embeddings",
+      "MCP servers",
+      "LangGraph",
+      "Ollama",
+      "OpenAI-compatible APIs",
+      "AI-assisted development with Claude Code",
     ],
   },
   {
-    category: "Exploration",
-    items: [
-      { name: "Blockchain (Theory)", logo: "logos/Blockchain.png" },
-    ],
+    category: "Backend & Data",
+    items: ["FastAPI", "Flask", "Node.js / Express", "Prisma", "REST APIs", "PostgreSQL", "MySQL", "ChromaDB"],
   },
   {
-    category: "Tools",
-    items: [
-      { name: "GitHub", logo: "logos/Github.png" },
-      { name: "VS Code", logo: "logos/vscode.png" },
-      { name: "PyCharm", logo: "logos/Pychram.png" },
-      { name: "Google Colab", logo: "logos/colab.png" },
-    ],
+    category: "Quality & DevOps",
+    items: ["pytest", "Jest", "Vitest", "Supertest", "Docker", "Trivy container scanning", "Git / GitHub", "Jira"],
   },
 ];
 
 const certifications = [
-  "Blockchain and its Applications – NPTEL (IIT Kharagpur)",
   "Associate Cloud Engineer – Google Cloud Skill Boost",
-  "Web Development – IBM (Coursera / Credly)",
-  "Python for Data Science – Infosys Springboard",
-  "C Programming for Beginners – Udemy",
-  "Git and GitHub – Coursera",
+  "Blockchain and its Applications – NPTEL (IIT Kharagpur)",
+  "Web Development – IBM",
 ];
 
 const SkillsDetails = ({ onNavigate }) => {
-  const explorationSkills = skills.find(
-    (skill) => skill.category === "Exploration"
-  );
-
-  const mainSkills = skills.filter(
-    (skill) => skill.category !== "Exploration"
-  );
-
   return (
     <div className="skills-details">
-
-      {/* MAIN SKILLS */}
-      {mainSkills.map((skillCategory, index) => (
-        <div key={index} className="skill-category">
-          <h2>{skillCategory.category}</h2>
-          <div className="skills-grid">
-            {skillCategory.items.map((skill) => (
-              <div className="skill-item" key={skill.name}>
-                <img
-                  src={skill.logo}
-                  alt={`${skill.name} logo`}
-                  className="skill-logo"
-                />
+      {logoGroups.map((group) => (
+        <div key={group.category} className="skill-category">
+          <h2>{group.category}</h2>
+          <ul className="skills-grid">
+            {group.items.map((skill) => (
+              <li className="skill-item" key={skill.name}>
+                {skill.logo ? (
+                  <img src={skill.logo} alt="" className="skill-logo" />
+                ) : (
+                  <span className="skill-badge" aria-hidden="true">{skill.badge}</span>
+                )}
                 <p>{skill.name}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
 
-      {/* THEORY NOTE (no heading, subtle) */}
-      {explorationSkills && explorationSkills.items.length > 0 && (
-        <div className="theory-note">
-          <img
-            src={explorationSkills.items[0].logo}
-            alt={explorationSkills.items[0].name}
-            className="theory-icon"
-          />
-          <p>
-            <strong>Blockchain: </strong>
-            I have a strong theoretical understanding of blockchain concepts and
-            system design. I have experimented with implementations in the past,
-            but I have not yet worked on blockchain in a real-world production
-            project.
-          </p>
+      {chipGroups.map((group) => (
+        <div key={group.category} className="skill-category">
+          <h2>{group.category}</h2>
+          <ul className="skill-chips">
+            {group.items.map((item) => (
+              <li key={item} className="skill-chip">{item}</li>
+            ))}
+          </ul>
         </div>
-      )}
+      ))}
 
-      <h1>Certifications</h1>
-      <p className="certifications-intro">Completed certifications from IIT Kharagpur, Google, IBM, Infosys, Udemy, and Coursera.</p>
-      <div className="certifications">
-        {certifications.map((cert, index) => (
-          <p key={index}>{cert}</p>
+      <p className="theory-note">
+        <strong>Blockchain:</strong> theory and design (final-year project); not used in production.
+      </p>
+
+      <h2 className="cert-heading">Certifications</h2>
+      <ul className="certifications">
+        {certifications.map((cert) => (
+          <li key={cert}>{cert}</li>
         ))}
-      </div>
-      <NextSection to="about" label="About" onNavigate={onNavigate} />
+      </ul>
+
+      <SectionNav current="edu-skills" onNavigate={onNavigate} />
     </div>
   );
 };

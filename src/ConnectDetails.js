@@ -49,6 +49,8 @@ const ContactDetails = () => {
             <p className="connect-tagline">Open to AI engineering and full-stack roles, freelance work, and conversations.</p>
             <p className="connect-location">
                 <FontAwesomeIcon icon={faLocationDot} aria-hidden="true" /> Bengaluru, India
+                <span className="connect-sep" aria-hidden="true"> · </span>
+                Currently AI Engineer at CodeEasyLabs
             </p>
 
             <div className="email-section">
